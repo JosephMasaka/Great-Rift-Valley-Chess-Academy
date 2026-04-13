@@ -1,0 +1,29 @@
+<header class="h-14 flex items-center justify-between px-6 border-b border-default bg-background">
+
+  <!-- Left -->
+  <div class="flex items-center gap-4">
+
+    <button
+      (click)="toggleSidebar.emit()"
+      class="text-muted hover:text-foreground"
+    >
+      <i class="bi bi-list text-xl"></i>
+    </button>
+
+    <!-- <h1 class="font-semibold text-lg">Admin Dashboard</h1> -->
+  </div>
+
+  <!-- Right -->
+  <div class="flex items-center gap-4">
+
+    <!-- Theme Toggle -->
+    <button
+      (click)="toggleTheme()"
+      class="btn-outline flex items-center justify-center"
+    >
+      <i *ngIf="!isDark" class="bi bi-moon-fill"></i>
+      <i *ngIf="isDark" class="bi bi-brightness-high-fill"></i>
+    </button>
+
+  </div>
+</header>

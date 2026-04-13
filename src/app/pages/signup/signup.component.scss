@@ -1,0 +1,18 @@
+input {
+  &:focus {
+    outline: none;
+    box-shadow: 0 0 0 1px var(--primary); // Tailwind-like ring effect
+  }
+}
+
+button {
+  &:focus {
+    outline: none;
+  }
+}
+
+.anchor-primary {
+  &:hover {
+    text-decoration: underline;
+  }
+}

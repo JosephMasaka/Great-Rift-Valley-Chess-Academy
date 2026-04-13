@@ -1,0 +1,117 @@
+<footer class="border-t border-default">
+
+  <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-12 py-16">
+
+    <!-- TOP GRID -->
+    <div class="grid md:grid-cols-5 gap-10">
+
+      <!-- BRAND -->
+      <div>
+        <div routerLink="/" class="flex items-center space-x-2 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-gradient-to-r from-purple-500 to-indigo-500"></div>
+          <span class="font-bold text-lg logo">Longly.</span>
+        </div>
+
+        <p class="text-sm text-muted leading-relaxed">
+          AI-powered content repurposing built for creators, businesses,
+          and agencies across Africa.
+        </p>
+
+        <!-- SOCIALS -->
+        <div class="flex space-x-4 mt-6 text-xl">
+
+		  <a href="#" class="text-muted hover:text-primary transition">
+		    <i class="bi bi-facebook"></i>
+		  </a>
+
+		  <a href="#" class="text-muted hover:text-primary transition">
+		    <i class="bi bi-youtube"></i>
+		  </a>
+
+		  <a href="#" class="text-muted hover:text-primary transition">
+		    <i class="bi bi-twitter-x"></i>
+		  </a>
+
+		  <a href="#" class="text-muted hover:text-primary transition">
+		    <i class="bi bi-instagram"></i>
+		  </a>
+
+		  <a href="#" class="text-muted hover:text-primary transition">
+		    <i class="bi bi-tiktok"></i>
+		  </a>
+
+		</div>
+      </div>
+
+      <!-- INTEGRATIONS -->
+      <div>
+        <h4 class="font-semibold mb-4">Integrations</h4>
+        <ul class="space-y-2 text-sm text-muted">
+          <li *ngFor="let item of integrations" class="hover:text-primary cursor-pointer">
+            {{ item }}
+          </li>
+        </ul>
+      </div>
+
+      <!-- PRODUCT -->
+      <div>
+        <h4 class="font-semibold mb-4">Product</h4>
+        <ul class="space-y-2 text-sm text-muted">
+          <li *ngFor="let item of product" class="hover:text-primary cursor-pointer">
+            {{ item }}
+          </li>
+        </ul>
+      </div>
+
+      <!-- RESOURCES -->
+      <div>
+        <h4 class="font-semibold mb-4">Resources</h4>
+        <ul class="space-y-2 text-sm text-muted">
+          <li *ngFor="let item of resources" class="hover:text-primary cursor-pointer">
+            {{ item }}
+          </li>
+        </ul>
+      </div>
+
+      <!-- COMPANY -->
+      <div>
+        <h4 class="font-semibold mb-4">Company</h4>
+        <ul class="space-y-2 text-sm text-muted">
+          <li *ngFor="let item of company" class="hover:text-primary cursor-pointer">
+            {{ item }}
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="border-t border-default my-10"></div>
+
+    <!-- BOTTOM -->
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-muted">
+
+      <p>
+        © {{ year }} Longly. Built for Creators
+      </p>
+
+      <div class="flex space-x-6">
+        <a href="#" class="hover:text-primary">Privacy</a>
+        <a href="#" class="hover:text-primary">Terms</a>
+        <a href="#" class="hover:text-primary">Support</a>
+      </div>
+
+    </div>
+
+  </div>
+
+</footer>
+<style>
+.material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 40
+}
+</style>

@@ -1,0 +1,147 @@
+<div class="min-h-screen flex items-center justify-center bg-background relative overflow-hidden py-6">
+
+  <!-- Gradient Blobs -->
+  <div class="absolute -top-32 -left-32 h-96 w-96 rounded-full bg-purple-600/20 blur-3xl"></div>
+  <div class="absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-indigo-500/20 blur-3xl"></div>
+
+  <div class="w-full max-w-md bg-background dark:bg-background rounded-2xl shadow-lg p-10 border border-default">
+
+  	<!-- LOGO -->
+    <a routerLink="/" class="flex items-center justify-center space-x-2 mb-4">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-r from-purple-500 to-indigo-500"></div>
+        <span class="font-bold text-xl logo">Longly.</span>
+    </a>
+    
+    <h1 class="text-3xl font-bold text-center text-foreground mb-4">Create Account</h1>
+    <p class="text-center text-muted mb-6">Sign up to get started</p>
+
+    <!-- Social Login -->
+	<div class="flex flex-col gap-3 mb-6">
+
+	  <!-- Google -->
+	  <button
+	  	(click)="signupWithGoogle()"
+	    type="button"
+	    class="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-lg border border-default hover:bg-muted transition"
+	  >
+	    <img src="https://www.svgrepo.com/show/475656/google-color.svg" class="w-5 h-5" />
+	    <span class="text-sm font-medium">Sign Up with Google</span>
+	  </button>
+
+	  <!-- Facebook -->
+		<button
+		  type="button"
+		  class="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-lg border border-default hover:bg-muted transition"
+		>
+		  <img src="https://www.svgrepo.com/show/448224/facebook.svg" class="w-5 h-5" />
+		  <span class="text-sm font-medium">Sign Up with Facebook</span>
+		</button>
+
+		<!-- X (Twitter) -->
+		<!-- <button
+		  type="button"
+		  class="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-lg border border-default hover:bg-muted transition"
+		>
+		  <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/x.svg" class="w-5 h-5" />
+		  <span class="text-sm font-medium">Continue with X</span>
+		</button> -->
+
+		<!-- Instagram -->
+		<!-- <button
+		  type="button"
+		  class="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-lg border border-default hover:bg-muted transition"
+		>
+		  <img src="https://www.svgrepo.com/show/452229/instagram-1.svg" class="w-5 h-5" />
+		  <span class="text-sm font-medium">Continue with Instagram</span>
+		</button> -->
+
+	  <!-- GitHub -->
+	  <!-- <button
+	    type="button"
+	    class="w-full flex items-center justify-center gap-3 px-4 py-3 rounded-lg border border-default hover:bg-muted transition"
+	  >
+	    <img src="https://www.svgrepo.com/show/512317/github-142.svg" class="w-5 h-5" />
+	    <span class="text-sm font-medium">Continue with GitHub</span>
+	  </button> -->
+
+	</div>
+
+	<!-- Divider -->
+	<div class="flex items-center gap-3 mb-6">
+	  <div class="flex-1 h-px bg-default"></div>
+	  <span class="text-xs text-muted">or continue with email</span>
+	  <div class="flex-1 h-px bg-default"></div>
+	</div>
+
+    <form (ngSubmit)="signup()" class="flex flex-col gap-4">
+
+      <div>
+        <label for="name" class="text-sm font-medium text-muted dark:text-gray-300">Full Name</label>
+        <input
+          type="text"
+          id="name"
+          [(ngModel)]="name"
+          name="name"
+          required
+          placeholder="John Doe"
+          class="mt-1 block w-full px-4 py-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-background dark:bg-[#0b0f19] text-foreground dark:text-white focus:ring-1 focus:ring-primary focus:border-primary transition"
+        />
+      </div>
+
+      <div>
+        <label for="email" class="text-sm font-medium text-muted dark:text-gray-300">Email</label>
+        <input
+          type="email"
+          id="email"
+          [(ngModel)]="email"
+          name="email"
+          required
+          placeholder="you@example.com"
+          class="mt-1 block w-full px-4 py-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-background dark:bg-[#0b0f19] text-foreground dark:text-white focus:ring-1 focus:ring-primary focus:border-primary transition"
+        />
+      </div>
+
+      <div>
+        <label for="password" class="text-sm font-medium text-muted dark:text-gray-300">Password</label>
+        <input
+          type="password"
+          id="password"
+          [(ngModel)]="password"
+          name="password"
+          required
+          placeholder="********"
+          class="mt-1 block w-full px-4 py-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-background dark:bg-[#0b0f19] text-foreground dark:text-white focus:ring-1 focus:ring-primary focus:border-primary transition"
+        />
+      </div>
+
+      <div>
+        <label for="confirmPassword" class="text-sm font-medium text-muted dark:text-gray-300">Confirm Password</label>
+        <input
+          type="password"
+          id="confirmPassword"
+          [(ngModel)]="confirmPassword"
+          name="confirmPassword"
+          required
+          placeholder="********"
+          class="mt-1 block w-full px-4 py-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-background dark:bg-[#0b0f19] text-foreground dark:text-white focus:ring-1 focus:ring-primary focus:border-primary transition"
+        />
+      </div>
+
+      <div *ngIf="errorMessage" class="text-red-500 text-sm">{{ errorMessage }}</div>
+
+      <button
+        type="submit"
+        class="mt-2 w-full py-3 rounded-lg bg-gradient-to-r from-purple-500 to-indigo-500 text-white font-semibold hover:opacity-90 transition flex justify-center items-center gap-2"
+      >
+        <span *ngIf="loading" class="animate-spin border-2 border-white border-t-transparent rounded-full w-5 h-5"></span>
+        Sign Up
+      </button>
+    </form>
+
+    <div class="mt-6 text-center text-sm text-muted dark:text-gray-400">
+      Already have an account?
+      <a routerLink="/login" class="anchor-primary">Log in</a>
+    </div>
+    
+  </div>
+</div>

@@ -1,0 +1,131 @@
+/* Tailwind layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Color Variables */
+:root {
+  --background: #ffffff;
+  --foreground: #0b0f19;
+
+  /* 🔥 New Primary (Attractive Orange) */
+  --primary: #f97316; // vibrant orange
+  --primary-foreground: #ffffff;
+
+  /* 🌊 Secondary (Teal contrast) */
+  --secondary: #14b8a6;
+  --secondary-foreground: #ffffff;
+
+  --muted: #6b7280;
+  --border: rgba(0, 0, 0, 0.08);
+
+  --anchor: #000000;
+  --anchor-hover: #1a1a1a;
+  --anchor-active: var(--primary);
+  --anchor-primary: #fb923c; // lighter orange
+}
+
+.dark {
+  --background: #0b0f19;
+  --foreground: #ffffff;
+
+  --primary: #fb923c; // slightly softer orange for dark mode
+  --primary-foreground: #ffffff;
+
+  --secondary: #2dd4bf;
+  --secondary-foreground: #0b0f19;
+
+  --muted: #9ca3af;
+  --border: rgba(255, 255, 255, 0.1);
+
+  --anchor: #ffffff;
+  --anchor-hover: #ffffff;
+  --anchor-active: var(--primary);
+  --anchor-primary: var(--primary);
+}
+
+/* Typography */
+.logo {
+  font-family: "DM Sans", sans-serif;
+}
+
+/* Links */
+.anchor {
+  color: var(--anchor);
+  transition: 0.3s ease;
+
+  &:hover {
+    color: var(--anchor-hover);
+    border-bottom: 2px solid var(--anchor-active);
+  }
+
+  &.active {
+    color: var(--anchor-active);
+    border-bottom: 2px solid var(--anchor-active);
+  }
+}
+
+.anchor-primary {
+  color: var(--anchor-primary);
+}
+
+/* Base */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "DM Sans", sans-serif;
+}
+
+/* Utility Classes */
+.bg-background {
+  background: var(--background);
+}
+
+.text-muted {
+  color: var(--muted);
+}
+
+.border-default {
+  border-color: var(--border);
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    #ea580c // deeper orange for gradient depth
+  );
+  color: var(--primary-foreground);
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: 0.3s ease;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.btn-secondary {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: 0.3s ease;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: 0.3s ease;
+
+  &:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+}

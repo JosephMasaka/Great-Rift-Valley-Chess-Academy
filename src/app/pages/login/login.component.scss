@@ -1,0 +1,20 @@
+/* Adjust focus & hover colors using your Tailwind CSS variables */
+
+input {
+  &:focus {
+    outline: none;
+    border: 1px solid var(--primary); // replaced invalid "ring"
+  }
+}
+
+button {
+  &:focus {
+    outline: none;
+  }
+}
+
+.anchor-primary {
+  &:hover {
+    text-decoration: underline;
+  }
+}
